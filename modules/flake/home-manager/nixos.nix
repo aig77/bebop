@@ -12,6 +12,7 @@ in {
       useGlobalPkgs = true;
       useUserPackages = true;
       backupFileExtension = "hm-backup";
+      overwriteBackup = true;
       extraSpecialArgs = {
         inherit inputs;
         inherit (config) var;

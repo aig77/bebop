@@ -9,7 +9,7 @@ in {
       pkgs,
       ...
     }: let
-      claude-desktop = inputs.claude-desktop.packages.${pkgs.system}.claude-desktop-fhs;
+      claude-desktop = inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop-fhs;
     in {
       imports = with nixos; [xserver keyring printing polkit];
       environment.systemPackages = with pkgs; [

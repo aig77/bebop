@@ -21,8 +21,10 @@
       postgresql = {
         enable = lib.mkForce true;
         package = pkgs.postgresql_16;
-        port = config.ports.postgres;
-        settings.listen_addresses = lib.mkForce "*";
+        settings = {
+          port = config.ports.postgres;
+          listen_addresses = lib.mkForce "*";
+        };
       };
     };
 

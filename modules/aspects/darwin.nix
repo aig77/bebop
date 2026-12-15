@@ -44,9 +44,12 @@ _: {
       shell = pkgs.${config.var.shell};
     };
 
-    home-manager.users.${config.var.username}.imports = [
-      inputs.mac-app-util.homeManagerModules.default
-    ];
+    home-manager.users.${config.var.username} = {
+      imports = [
+        inputs.mac-app-util.homeManagerModules.default
+      ];
+      stylix.targets.opencode.enable = false;
+    };
 
     nix-homebrew = {
       enable = true;
@@ -59,7 +62,7 @@ _: {
       onActivation = {
         autoUpdate = true;
         upgrade = true;
-        cleanup = "none";
+        cleanup = "uninstall";
       };
       extraConfig = ''
         cask_args appdir: "~/Applications"

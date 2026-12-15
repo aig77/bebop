@@ -34,7 +34,7 @@ in {
         pkgs,
         ...
       }: {
-        environment.systemPackages = [inputs.amethyst.packages.${pkgs.system}.default];
+        environment.systemPackages = [inputs.amethyst.packages.${pkgs.stdenv.hostPlatform.system}.default];
         home-manager.users.${username}.imports = [hm.gaming-mods];
       };
     };

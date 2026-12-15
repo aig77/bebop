@@ -32,7 +32,7 @@
         activationTimeout = 600;
         remoteBuild = false;
         profiles.system.path =
-          inputs.deploy-rs.lib.${nixos.pkgs.system}.activate.nixos nixos;
+          inputs.deploy-rs.lib.${nixos.pkgs.stdenv.hostPlatform.system}.activate.nixos nixos;
       })
       (lib.filterAttrs (_name: c: c.role == "server") config.configurations.nixos);
   };

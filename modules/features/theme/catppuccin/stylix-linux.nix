@@ -7,7 +7,11 @@
   inherit (config.flake.modules) nixos;
   hm = config.flake.modules.homeManager;
 in {
-  flake.modules.nixos.stylix-catppuccin = {pkgs, ...}: {
+  flake.modules.nixos.stylix-catppuccin = {
+    lib,
+    pkgs,
+    ...
+  }: {
     # Scoped to desktop only to avoid breaking server hosts that lack stylix options
     imports = [inputs.stylix.nixosModules.stylix nixos.catppuccin-cursors];
 
@@ -15,6 +19,8 @@ in {
       enable = true;
       polarity = "dark";
       base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+      enableReleaseChecks = false;
+      targets.qt.platform = lib.mkForce "qtct";
 
       fonts = {
         monospace = {
@@ -63,6 +69,8 @@ in {
     colors = config.lib.stylix.colors.withHashtag;
     font = config.stylix.fonts.monospace.name;
   in {
+    stylix.targets.opencode.enable = false;
+
     home.file.".config/colors/colors.json".text = builtins.toJSON {
       inherit
         (colors)

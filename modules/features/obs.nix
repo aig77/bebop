@@ -4,7 +4,7 @@ _: {
     lib,
     ...
   }:
-    lib.mkIf pkgs.stdenv.isLinux {
+    lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
       programs.obs-studio = {
         enable = true;
         plugins = with pkgs.obs-studio-plugins; [

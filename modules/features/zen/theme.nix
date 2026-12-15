@@ -6,7 +6,7 @@ _: {
     ...
   }: let
     zenChromePath =
-      if pkgs.stdenv.isDarwin
+      if pkgs.stdenv.hostPlatform.isDarwin
       then "Library/Application Support/Zen/Profiles/default/chrome"
       else ".config/zen/default/chrome";
     c = config.lib.stylix.colors.withHashtag;
